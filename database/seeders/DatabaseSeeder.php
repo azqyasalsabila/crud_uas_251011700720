@@ -10,13 +10,12 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Akun login (password otomatis di-hash oleh cast 'hashed' di model User)
-        if (! User::where('username', 'admin')->exists()) {
+        if (! User::where('username', 'azqyaslsbla')->exists()) {
             User::forceCreate([
                 'name' => 'Administrator',
-                'username' => 'admin',
+                'username' => 'azqyaslsbla',
                 'email' => 'admin@example.com',
-                'password' => 'admin123',
+                'password' => 'Tujuhorang7',
             ]);
         }
 
