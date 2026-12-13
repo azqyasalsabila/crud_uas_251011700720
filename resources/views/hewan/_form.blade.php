@@ -22,7 +22,7 @@
         <input type="file" name="gambar" accept="image/*" class="form-control @error('gambar') is-invalid @enderror">
         @error('gambar') <div class="invalid-feedback">{{ $message }}</div> @enderror
         @if ($h && $h->gambar)
-            <img src="{{ asset('storage/'.$h->gambar) }}" class="mt-2 rounded" style="height:90px" alt="">
+            <img src="{{ $h->gambar_src }}" class="mt-2 rounded" style="height:90px" alt="">
         @endif
     </div>
 </div>

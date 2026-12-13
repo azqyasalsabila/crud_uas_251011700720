@@ -24,7 +24,7 @@
                         <td>{{ $h->id_hewan }}</td>
                         <td>
                             @if ($h->gambar)
-                                <img src="{{ asset('storage/'.$h->gambar) }}" class="thumb" alt="">
+                                <img src="{{ $h->gambar_src }}" class="thumb" alt="">
                             @else
                                 <span class="text-muted">-</span>
                             @endif

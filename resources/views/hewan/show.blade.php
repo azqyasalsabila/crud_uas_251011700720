@@ -6,7 +6,7 @@
     <div class="row">
         <div class="col-md-4 mb-3">
             @if ($hewan->gambar)
-                <img src="{{ asset('storage/'.$hewan->gambar) }}" class="img-fluid rounded" alt="">
+                <img src="{{ $hewan->gambar_src }}" class="img-fluid rounded" alt="">
             @else
                 <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height:220px;font-size:4rem">🐶</div>
             @endif

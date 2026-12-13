@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Hewan;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class HewanController extends Controller
 {
@@ -27,10 +26,15 @@ class HewanController extends Controller
         'ras_spesies' => 'Ras/Spesies',
     ];
 
+    private function toDataUri($file): string
+    {
+        return 'data:'.$file->getMimeType().';base64,'.base64_encode(file_get_contents($file->getRealPath()));
+    }
+
     private function rules(bool $gambarWajib): array
     {
         return [
-            'gambar' => [$gambarWajib ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'gambar' => [$gambarWajib ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:1024'],
             'nama_hewan' => 'required|string|max:100',
             'jenis' => 'required|string|max:50',
             'usia' => 'required|integer|min:0|max:100',
@@ -54,7 +58,7 @@ class HewanController extends Controller
     {
         $data = $request->validate($this->rules(true), $this->messages, $this->attributes);
 
-        $data['gambar'] = $request->file('gambar')->store('hewan', 'public');
+        $data['gambar'] = $this->toDataUri($request->file('gambar'));
         Hewan::create($data);
 
         return redirect()->route('hewan.index')->with('success', 'Data hewan berhasil ditambahkan.');
@@ -75,10 +79,7 @@ class HewanController extends Controller
         $data = $request->validate($this->rules(false), $this->messages, $this->attributes);
 
         if ($request->hasFile('gambar')) {
-            if ($hewan->gambar) {
-                Storage::disk('public')->delete($hewan->gambar);
-            }
-            $data['gambar'] = $request->file('gambar')->store('hewan', 'public');
+            $data['gambar'] = $this->toDataUri($request->file('gambar'));
         } else {
             unset($data['gambar']);
         }
@@ -90,9 +91,6 @@ class HewanController extends Controller
 
     public function destroy(Hewan $hewan)
     {
-        if ($hewan->gambar) {
-            Storage::disk('public')->delete($hewan->gambar);
-        }
         $hewan->delete();
 
         return redirect()->route('hewan.index')->with('success', 'Data hewan berhasil dihapus.');

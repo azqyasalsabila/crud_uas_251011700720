@@ -63,7 +63,7 @@
             <div class="col-sm-6 col-lg-4 col-xl-3">
                 <div class="card pet-card shadow-sm h-100">
                     @if ($h->gambar)
-                        <img src="{{ asset('storage/'.$h->gambar) }}" class="pet-img" alt="{{ $h->nama_hewan }}">
+                        <img src="{{ $h->gambar_src }}" class="pet-img" alt="{{ $h->nama_hewan }}">
                     @else
                         <div class="pet-noimg">🐶</div>
                     @endif

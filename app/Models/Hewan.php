@@ -12,4 +12,16 @@ class Hewan extends Model
     protected $fillable = [
         'gambar', 'nama_hewan', 'jenis', 'usia', 'pemilik', 'ras_spesies',
     ];
+
+    // Gambar bisa berupa data base64 (baru) atau path file lama
+    public function getGambarSrcAttribute(): ?string
+    {
+        if (! $this->gambar) {
+            return null;
+        }
+        if (str_starts_with($this->gambar, 'data:')) {
+            return $this->gambar;
+        }
+        return asset('storage/'.$this->gambar);
+    }
 }

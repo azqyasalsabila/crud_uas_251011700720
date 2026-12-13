@@ -15,11 +15,13 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // Otomatis buat tabel + isi data awal di server online (hanya saat diakses via web)
+        // Otomatis migrasi di server online (hanya saat diakses via web)
         if (! $this->app->runningInConsole()) {
             try {
                 if (! Schema::hasTable('hewans')) {
                     Artisan::call('migrate', ['--force' => true, '--seed' => true]);
+                } elseif (in_array(strtolower((string) Schema::getColumnType('hewans', 'gambar')), ['varchar', 'char'])) {
+                    Artisan::call('migrate', ['--force' => true]);
                 }
             } catch (\Throwable $e) {
                 report($e);

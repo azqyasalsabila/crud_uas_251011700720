@@ -25,13 +25,12 @@
         </thead>
         <tbody>
         @foreach ($hewans as $h)
-            @php $path = $h->gambar ? storage_path('app/public/'.$h->gambar) : null; @endphp
             <tr>
                 <td align="center">{{ $loop->iteration }}</td>
                 <td align="center">{{ $h->id_hewan }}</td>
                 <td align="center">
-                    @if ($path && file_exists($path))
-                        <img src="data:{{ mime_content_type($path) }};base64,{{ base64_encode(file_get_contents($path)) }}">
+                    @if (str_starts_with((string) $h->gambar, 'data:'))
+                        <img src="{{ $h->gambar }}">
                     @else - @endif
                 </td>
                 <td>{{ $h->nama_hewan }}</td>
